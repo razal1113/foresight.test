@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Foresight Dark Theme — single theme, no light mode */
+    --background: 210 14% 5%;
+    --foreground: 36 28% 93%;
+
+    --card: 210 14% 5%;
+    --card-foreground: 36 28% 93%;
+
+    --popover: 210 12% 7%;
+    --popover-foreground: 36 28% 93%;
+
+    --primary: 37 38% 55%;
+    --primary-foreground: 210 14% 5%;
+
+    --secondary: 210 10% 8%;
+    --secondary-foreground: 36 28% 93%;
+
+    --muted: 210 10% 8%;
+    --muted-foreground: 240 2% 55%;
+
+    --accent: 37 38% 55%;
+    --accent-foreground: 210 14% 5%;
+
+    --destructive: 0 40% 50%;
+    --destructive-foreground: 36 28% 93%;
+
+    --border: 0 0% 100% / 0.10;
+    --input: 0 0% 100% / 0.10;
+    --ring: 37 38% 55%;
+
+    --radius: 2px;
+
+    /* Foresight custom tokens */
+    --bg: #0D0F11;
+    --bg2: #111416;
+    --deep: #090B0D;
+
+    --glass: rgba(255, 255, 255, 0.04);
+    --glass-hover: rgba(255, 255, 255, 0.065);
+    --glass-border: rgba(255, 255, 255, 0.10);
+    --glass-border-hover: rgba(255, 255, 255, 0.18);
+    --glass-border-top: rgba(255, 255, 255, 0.16);
+
+    --text-1: #F2EFE9;
+    --text-2: #8C8C91;
+    --text-3: #4A4A52;
+
+    --gold: #C9AA71;
+    --gold-glow: rgba(201, 170, 113, 0.15);
+    --gold-ray: rgba(201, 170, 113, 0.06);
+
+    --up: #6BA88A;
+    --up-glow: rgba(107, 168, 138, 0.20);
+    --down: #C26B6B;
+    --down-glow: rgba(194, 107, 107, 0.20);
+
+    --tag-banking: #C9AA71;
+    --tag-macro: #7E9EC0;
+    --tag-equities: #8BA888;
+    --tag-crypto: #B07EBB;
+    --tag-local: #C0997E;
+
+    --sidebar-background: 210 14% 5%;
+    --sidebar-foreground: 36 28% 93%;
+    --sidebar-primary: 37 38% 55%;
+    --sidebar-primary-foreground: 210 14% 5%;
+    --sidebar-accent: 210 10% 8%;
+    --sidebar-accent-foreground: 36 28% 93%;
+    --sidebar-border: 0 0% 100% / 0.08;
+    --sidebar-ring: 37 38% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text-1);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+/* ─── Typography Utilities ─── */
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-mono-data {
+  font-family: 'DM Mono', monospace;
+}
+
+.font-body {
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ─── Glassmorphism System ─── */
+.glass-panel {
+  background: var(--glass);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  border-top: 1px solid var(--glass-border-top);
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    0 24px 64px rgba(0,0,0,0.5),
+    0 4px 16px rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-panel:hover {
+  background: var(--glass-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.12),
+    0 32px 80px rgba(0,0,0,0.55),
+    0 0 60px var(--gold-ray);
+}
+
+/* ─── Light Ray System ─── */
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 35%,
+    rgba(201,170,113,0.03) 40%,
+    rgba(255,255,255,0.05) 45%,
+    rgba(201,170,113,0.03) 50%,
+    transparent 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.04),
+    rgba(201, 170, 113, 0.06),
+    rgba(255, 255, 255, 0.04),
+    transparent
+  );
+  transform: skewX(-15deg);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+}
+
+.glass-panel:hover::after {
+  animation: raySweep 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.glass-panel.is-revealed::after {
+  animation: rayReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* No hover ray on nav/strip */
+.glass-no-hover-ray::after {
+  display: none !important;
+}
+
+@keyframes raySweep {
+  0%   { left: -100%; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { left: 120%; opacity: 0; }
+}
+
+@keyframes rayReveal {
+  0%   { left: -100%; opacity: 0; }
+  20%  { opacity: 0.8; }
+  100% { left: 120%; opacity: 0; }
+}
+
+/* ─── Live Pulse ─── */
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(107,168,138,0.6); }
+  50%      { box-shadow: 0 0 0 6px rgba(107,168,138,0); }
+}
+
+.live-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--up);
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+/* ─── Preloader beam ─── */
+@keyframes beamSlide {
+  0%   { left: -30%; }
+  100% { left: 110%; }
+}
+
+.preloader-beam {
+  position: absolute;
+  top: 50%;
+  width: 240px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: beamSlide 1.3s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  animation-delay: 0.4s;
+}
+
+/* ─── Ticker scroll ─── */
+@keyframes tickerScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ─── Sparkline draw ─── */
+@keyframes sparklineDraw {
+  from { stroke-dashoffset: 1000; }
+  to   { stroke-dashoffset: 0; }
+}
+
+.sparkline-path {
+  stroke-dasharray: 1000;
+  animation: sparklineDraw 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ─── Hero grid background ─── */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 100%);
+}
+
+/* ─── Scroll indicator ─── */
+@keyframes scrollDown {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+.scroll-indicator-line {
+  width: 1px;
+  height: 48px;
+  background: var(--gold);
+  animation: scrollDown 2s ease-in-out infinite;
+}
+
+/* ─── Sector tag colors ─── */
+.tag-banking  { border-color: var(--tag-banking); color: var(--tag-banking); }
+.tag-macro    { border-color: var(--tag-macro); color: var(--tag-macro); }
+.tag-equities { border-color: var(--tag-equities); color: var(--tag-equities); }
+.tag-crypto   { border-color: var(--tag-crypto); color: var(--tag-crypto); }
+.tag-general  { border-color: var(--text-3); color: var(--text-3); }
+.tag-local    { border-color: var(--tag-local); color: var(--tag-local); }
